@@ -92,15 +92,14 @@ export async function getEstadoPuntoDeVenta(): Promise<{
 }
 
 /**
- * Historial (GET /ventas). Muestra las ventas COMPLETADAS y ANULADAS; las
- * pendientes son ventas en curso y se gestionan desde el punto de venta.
- * El código se filtra por coincidencia parcial, por eso se trae todo el
- * historial y se filtra aquí.
+ * Historial (GET /ventas): las ventas COMPLETADAS y ANULADAS, de la más
+ * reciente a la más antigua. Las pendientes son ventas en curso y se
+ * gestionan desde el punto de venta.
+ *
+ * Se descarga una sola vez; los filtros se aplican en memoria con
+ * `filtrarVentas`, así escribir en el buscador no genera peticiones.
  */
-export async function getVentas(filtros?: {
-  codigo?: string;
-  estado?: 'TODAS' | EstadoVenta;
-}): Promise<{ ventas: VentaResumen[]; totalSinFiltros: number }> {
+export async function getHistorialVentas(): Promise<VentaResumen[]> {
   const { items } = await fetchAllPages((pagina, tamano) =>
     http.get('/ventas', {
       query: { pagina, tamano },
@@ -108,21 +107,26 @@ export async function getVentas(filtros?: {
     }),
   );
 
-  const historial = items
+  return items
     .map(toVentaResumen)
     .filter((v) => v.estado !== 'PENDIENTE')
     .sort((a, b) => new Date(b.fechaHora).getTime() - new Date(a.fechaHora).getTime());
+}
 
-  const codigo = filtros?.codigo?.trim().toUpperCase() ?? '';
-  const estado = filtros?.estado ?? 'TODAS';
+/** Filtra el historial por estado y por coincidencia parcial del código. */
+export function filtrarVentas(
+  ventas: VentaResumen[],
+  filtros: { codigo?: string; estado?: 'TODAS' | EstadoVenta },
+): VentaResumen[] {
+  const codigo = filtros.codigo?.trim().toUpperCase() ?? '';
+  const estado = filtros.estado ?? 'TODAS';
+  if (!codigo && estado === 'TODAS') return ventas;
 
-  const ventas = historial.filter((v) => {
+  return ventas.filter((v) => {
     if (estado !== 'TODAS' && v.estado !== estado) return false;
     if (codigo && !v.idVenta.toUpperCase().includes(codigo)) return false;
     return true;
   });
-
-  return { ventas, totalSinFiltros: historial.length };
 }
 
 // --- Operaciones --------------------------------------------------------

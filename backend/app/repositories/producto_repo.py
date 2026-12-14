@@ -34,7 +34,9 @@ class ProductoRepositorio:
     def obtener(self, id_producto: str, *, bloquear: bool = False) -> Producto | None:
         consulta = select(ProductoORM).where(ProductoORM.id_producto == id_producto.upper())
         if bloquear:
-            consulta = consulta.with_for_update(of=ProductoORM)
+            # populate_existing: si la fila ya estaba en la sesión, se reemplaza
+            # con lo leído bajo el bloqueo en lugar de conservar el valor anterior.
+            consulta = consulta.with_for_update(of=ProductoORM).execution_options(populate_existing=True)
         fila = self._s.scalars(consulta).first()
         return a_dominio(fila) if fila else None
 

@@ -50,6 +50,9 @@ _TRADUCCIONES = {
     "json_invalid": "El cuerpo no es un JSON válido.",
     "model_attributes_type": "Se esperaba un objeto JSON.",
     "dict_type": "Se esperaba un objeto JSON.",
+    # RN-09: los montos admiten como máximo dos decimales
+    "decimal_max_places": "Usa como máximo 2 decimales.",
+    "decimal_max_digits": "El número tiene demasiados dígitos.",
 }
 
 

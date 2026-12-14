@@ -45,7 +45,9 @@ class VentaRepositorio:
     def obtener(self, id_venta: str, *, bloquear: bool = False) -> Venta | None:
         consulta = select(VentaORM).where(VentaORM.id_venta == id_venta.upper())
         if bloquear:
-            consulta = consulta.with_for_update(of=VentaORM)
+            # populate_existing: si la fila ya estaba en la sesión, se reemplaza
+            # con lo leído bajo el bloqueo en lugar de conservar el valor anterior.
+            consulta = consulta.with_for_update(of=VentaORM).execution_options(populate_existing=True)
         fila = self._s.scalars(consulta).first()
         return _a_dominio(fila) if fila else None
 

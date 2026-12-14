@@ -74,7 +74,9 @@ CREATE TABLE producto (
 COMMENT ON TABLE producto IS 'Clase Producto. REQ-F01, REQ-NF01, RN-01, RN-05, RN-10, RN-11.';
 
 CREATE INDEX ix_producto_categoria   ON producto (id_categoria);
-CREATE INDEX ix_producto_nombre_trgm ON producto USING GIN (LOWER(nombre) gin_trgm_ops);
+-- Sobre la columna tal cual: gin_trgm_ops sirve para ILIKE, que es lo que usa la búsqueda.
+-- Un índice sobre LOWER(nombre) solo serviría para consultas escritas con LOWER().
+CREATE INDEX ix_producto_nombre_trgm ON producto USING GIN (nombre gin_trgm_ops);
 
 -- RN-01 / REQ-NF01: el catálogo admite como máximo 500 productos,
 -- activos o inactivos. El backend valida primero; este trigger es la

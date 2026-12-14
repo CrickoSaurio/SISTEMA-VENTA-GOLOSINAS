@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ban, Eye, Receipt, Search, SearchX, X } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -10,7 +10,14 @@ import EmptyState from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import Tooltip from '@/components/ui/Tooltip';
-import { ApiError, anularVenta, getErrorMessage, getVenta, getVentas } from '@/services';
+import {
+  ApiError,
+  anularVenta,
+  filtrarVentas,
+  getErrorMessage,
+  getHistorialVentas,
+  getVenta,
+} from '@/services';
 import type { EstadoVenta, Venta, VentaResumen } from '@/types';
 import { formatCurrency, formatDateTime } from '@/utils/format';
 
@@ -34,8 +41,7 @@ function renderEstadoBadge(estado: EstadoVenta) {
 
 export default function HistorialVentasPage() {
   const { showToast } = useToast();
-  const [ventas, setVentas] = useState<VentaResumen[]>([]);
-  const [totalSinFiltros, setTotalSinFiltros] = useState(0);
+  const [historial, setHistorial] = useState<VentaResumen[]>([]);
   const [loading, setLoading] = useState(true);
   const [connectionError, setConnectionError] = useState(false);
 
@@ -55,22 +61,24 @@ export default function HistorialVentasPage() {
     setLoading(true);
     setConnectionError(false);
     try {
-      const res = await getVentas({
-        codigo: codigoQuery,
-        estado: estadoFiltro,
-      });
-      setVentas(res.ventas);
-      setTotalSinFiltros(res.totalSinFiltros);
+      setHistorial(await getHistorialVentas());
     } catch {
       setConnectionError(true);
     } finally {
       setLoading(false);
     }
-  }, [codigoQuery, estadoFiltro]);
+  }, []);
 
   useEffect(() => {
     void loadVentas();
   }, [loadVentas]);
+
+  // Los filtros se aplican en memoria: escribir en el buscador no consulta la API.
+  const ventas = useMemo(
+    () => filtrarVentas(historial, { codigo: codigoQuery, estado: estadoFiltro }),
+    [historial, codigoQuery, estadoFiltro],
+  );
+  const totalSinFiltros = historial.length;
 
   // El listado no incluye las líneas: se piden al abrir el detalle.
   const openDetalle = async (resumen: VentaResumen) => {

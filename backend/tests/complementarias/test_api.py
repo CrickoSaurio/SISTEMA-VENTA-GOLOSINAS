@@ -177,3 +177,60 @@ def test_codigo_de_venta_invalido_y_rutas_desconocidas(cliente):
     assert cliente.get(f"{API}/ventas/VEN-1").status_code == 422
     assert cliente.get(f"{API}/ventas/VEN-999999").status_code == 404
     assert cliente.get(f"{API}/inexistente").json()["error"]["codigo"] == "RUTA_NO_ENCONTRADA"
+
+
+# --- Lecturas con bloqueo -----------------------------------------------
+def test_lectura_bloqueada_trae_el_stock_vigente(cliente, sesiones):
+    """FOR UPDATE debe devolver el valor confirmado más reciente aunque la
+    sesión ya tenga el producto en memoria (lo cargó junto con la venta)."""
+    from app.db.modelos import ProductoORM
+    from app.repositories.producto_repo import ProductoRepositorio
+    from app.repositories.venta_repo import VentaRepositorio
+
+    crear_categoria(cliente)
+    crear_producto(cliente, stock=10)
+    id_venta = cliente.post(f"{API}/ventas").json()["idVenta"]
+    cliente.post(f"{API}/ventas/{id_venta}/detalles", json={"idProducto": "GOL-001", "cantidad": 2})
+
+    s = sesiones()
+    try:
+        venta = VentaRepositorio(s).obtener(id_venta, bloquear=True)
+        assert venta.detalles[0].producto.stock_actual == 10
+        # La fila ORM sigue en el mapa de identidad de la sesión mientras algo
+        # la referencie (por ejemplo, un ciclo venta <-> detalle aún no recolectado).
+        en_memoria = s.get(ProductoORM, "GOL-001")
+        assert en_memoria.stock_actual == 10
+
+        with sesiones() as otra, otra.begin():
+            otra.execute(text("UPDATE golosinas.producto SET stock_actual = 4 WHERE id_producto = 'GOL-001'"))
+
+        producto = ProductoRepositorio(s).obtener("GOL-001", bloquear=True)
+        assert producto.stock_actual == 4
+    finally:
+        s.rollback()
+        s.close()
+
+
+# --- Precio con más de 2 decimales (RN-09) ------------------------------
+@pytest.mark.parametrize("precio", [12.555, 1.999, "3.501", 0.001])
+def test_registrar_producto_rechaza_mas_de_dos_decimales(cliente, precio):
+    crear_categoria(cliente)
+    r = cliente.post(f"{API}/productos", json={
+        "idProducto": "GOL-001", "nombre": "X", "idCategoria": "CAT-01",
+        "precioUnitario": precio, "stockActual": 1, "stockMinimo": 0,
+    })
+    assert r.status_code == 422, r.text
+    error = r.json()["error"]
+    assert error["codigo"] == "VALIDACION"
+    assert {"campo": "precioUnitario", "mensaje": "Usa como máximo 2 decimales.",
+            "tipo": "decimal_max_places"} in error["detalles"]
+    assert cliente.get(f"{API}/productos/capacidad").json()["total"] == 0   # no se registró nada
+
+
+def test_actualizar_precio_rechaza_mas_de_dos_decimales(cliente):
+    crear_categoria(cliente)
+    crear_producto(cliente, precio="2.50")
+    r = cliente.patch(f"{API}/productos/GOL-001/precio", json={"nuevoPrecio": 4.125})
+    assert r.status_code == 422
+    assert r.json()["error"]["detalles"][0]["mensaje"] == "Usa como máximo 2 decimales."
+    assert cliente.get(f"{API}/productos/GOL-001").json()["precioUnitario"] == 2.5   # no se redondeó ni guardó

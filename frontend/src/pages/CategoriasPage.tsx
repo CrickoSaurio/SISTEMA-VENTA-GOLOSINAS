@@ -20,6 +20,7 @@ import {
   updateCategoriaDescripcion,
 } from '@/services';
 import type { CategoriaConConteo } from '@/types';
+import { sugerirSiguienteCodigo } from '@/utils/codigos';
 
 export default function CategoriasPage() {
   const { showToast } = useToast();
@@ -71,6 +72,13 @@ export default function CategoriasPage() {
 
   const openCreateModal = () => {
     resetCreateForm();
+    // Sugerencia editable: el código más reciente + 1.
+    setCodigo(
+      sugerirSiguienteCodigo(
+        categorias.map((c) => c.idCategoria),
+        LIMITES.codigoCategoria,
+      ),
+    );
     setCreateOpen(true);
   };
 

@@ -68,9 +68,11 @@ export const reglas = {
   categoriaSeleccionada: ((v) => (v ? undefined : 'Selecciona una categoría')) as Rule<string>,
 
   precio: ((v) => {
+    if (Number.isNaN(v)) return 'Ingresa un precio válido, por ejemplo 12,50';
     if (!Number.isFinite(v) || v <= 0) return 'El precio debe ser mayor que 0';
     if (v > LIMITES.precioMaximo) return 'El precio supera el máximo permitido';
-    if (Math.round(v * 100) / 100 !== v) return 'Usa como máximo 2 decimales';
+    // toFixed(2) redondea; si el número cambia, tenía más de 2 decimales (RN-09).
+    if (Number(v.toFixed(2)) !== v) return 'Usa como máximo 2 decimales';
     return undefined;
   }) as Rule<number>,
 

@@ -31,6 +31,7 @@ import {
   getErrorMessage,
   getProductos,
   LIMITES,
+  listarProductos,
   MAX_PRODUCTOS_CATALOGO,
   reglas,
   reponerProductoStock,
@@ -38,6 +39,7 @@ import {
   updateProductoPrecio,
 } from '@/services';
 import type { Categoria, Producto } from '@/types';
+import { sugerirSiguienteCodigo } from '@/utils/codigos';
 import { formatCurrency } from '@/utils/format';
 
 export default function ProductosPage() {
@@ -142,7 +144,25 @@ export default function ProductosPage() {
 
   // Handlers Nuevo producto
   const openCreateModal = () => {
-    setNewCodigo('');
+    // Sugerencia editable: el código más reciente + 1.
+    const sugerir = (lista: Producto[]) =>
+      sugerirSiguienteCodigo(
+        lista.map((p) => p.idProducto),
+        LIMITES.codigoProducto,
+      );
+    setNewCodigo(activeQuery ? '' : sugerir(productos));
+    if (activeQuery) {
+      // Con una búsqueda activa la tabla está filtrada: se calcula con el catálogo completo
+      // y solo se precarga si el usuario todavía no escribió un código.
+      void listarProductos()
+        .then((todos) => {
+          const sugerencia = sugerir(todos);
+          setNewCodigo((actual) => (actual === '' ? sugerencia : actual));
+        })
+        .catch(() => {
+          // Sin sugerencia: el campo queda vacío para escribir el código.
+        });
+    }
     setNewNombre('');
     setNewCategoria('');
     setNewPrecio(0);
