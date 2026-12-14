@@ -97,7 +97,7 @@ class VentaSinLineasError(ReglaNegocioError):
 
 
 class StockNoDisponibleError(ReglaNegocioError):
-    """El producto no puede agregarse a la venta (RN-08)."""
+    """El producto no puede agregarse a la venta (RN-08; RN-11 si está inactivo)."""
 
     codigo = "STOCK_NO_DISPONIBLE"
 

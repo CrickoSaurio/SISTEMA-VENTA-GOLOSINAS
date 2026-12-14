@@ -9,6 +9,7 @@ testpaths = ["tests"]
 addopts = "-ra --strict-markers"
 markers = [
     "integracion: pruebas que necesitan PostgreSQL (se omiten si no hay conexión)",
+    "rendimiento: pruebas de rendimiento y carga (RD-01 a RD-06)",
 ]
 
 [tool.coverage.run]

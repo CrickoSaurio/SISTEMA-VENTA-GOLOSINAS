@@ -1,0 +1,25 @@
+@startuml estados_venta
+skinparam dpi 150
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+  FontName Helvetica
+}
+title Transición de estados de la venta (RN-07), base de CN-14
+hide empty description
+[*] --> PENDIENTE : crearVenta()
+PENDIENTE --> PENDIENTE : agregarDetalle()
+PENDIENTE --> COMPLETADA : confirmarVenta()\n[tiene líneas y stock] / descuenta stock
+PENDIENTE --> ANULADA : anularVenta()\n/ stock sin cambios
+COMPLETADA --> ANULADA : anularVenta()\n/ repone stock
+ANULADA --> [*]
+note right of COMPLETADA
+  Transiciones inválidas (HTTP 409):
+  confirmar o agregar en COMPLETADA
+end note
+note right of ANULADA
+  Estado final: anular, confirmar
+  o agregar son rechazados (HTTP 409)
+end note
+@enduml

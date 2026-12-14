@@ -1,0 +1,36 @@
+@startuml cfg_validar_stock
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+  FontSize 13
+}
+title CFG de Producto.validarStock(): N = 10, E = 13, P = 4, V(G) = 5
+top to bottom direction
+usecase "N1" as N1 #FFE9A8
+usecase "N2" as N2
+usecase "N3" as N3 #FFE9A8
+usecase "N4" as N4
+usecase "N5" as N5 #FFE9A8
+usecase "N6" as N6
+usecase "N7" as N7 #FFE9A8
+usecase "N8" as N8
+usecase "N9" as N9
+usecase "N10" as N10 #DDDDDD
+N1 --> N2 : a1: inactivo
+N1 --> N3 : a2: activo
+N3 --> N4 : a4: cant <= 0
+N3 --> N5 : a5: cant > 0
+N5 --> N6 : a7: cant > stock
+N5 --> N7 : a8: cant <= stock
+N7 --> N8 : a10: queda <= mínimo
+N7 --> N9 : a11: queda > mínimo
+N2 --> N10 : a3
+N4 --> N10 : a6
+N6 --> N10 : a9
+N8 --> N10 : a12
+N9 --> N10 : a13
+@enduml

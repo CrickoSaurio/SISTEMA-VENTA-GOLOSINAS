@@ -1,0 +1,33 @@
+@startuml cfg_calcular_total
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+  FontSize 13
+}
+title CFG de Venta.calcularTotalVenta(): N = 9, E = 11, P = 3, V(G) = 4
+top to bottom direction
+usecase "N1" as N1
+usecase "N2" as N2 #FFE9A8
+usecase "N3" as N3
+usecase "N4" as N4 #FFE9A8
+usecase "N5" as N5
+usecase "N6" as N6 #FFE9A8
+usecase "N7" as N7
+usecase "N8" as N8
+usecase "N9" as N9 #DDDDDD
+N1 --> N2 : a1
+N2 --> N3 : a2: quedan líneas
+N3 --> N2 : a3: siguiente línea
+N2 --> N4 : a4: sin más líneas
+N4 --> N5 : a5: subtotal > 5000
+N4 --> N6 : a6: subtotal <= 5000
+N6 --> N7 : a7: subtotal > 2000
+N6 --> N8 : a8: subtotal <= 2000
+N5 --> N9 : a9
+N7 --> N9 : a10
+N8 --> N9 : a11
+@enduml

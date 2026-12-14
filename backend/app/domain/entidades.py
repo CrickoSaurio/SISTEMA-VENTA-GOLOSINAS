@@ -103,16 +103,20 @@ class Producto:
         self.stock_minimo = _validar_entero_no_negativo(self.stock_minimo, "stock mínimo")
 
     def validar_stock(self, cantidad_solicitada: int) -> EstadoStock:
-        """Módulo 1 de McCabe. V(G) = 5 (cuatro decisiones). RN-03, RN-08, RN-11."""
-        if not self.activo:
-            return EstadoStock.PRODUCTO_INACTIVO
-        if cantidad_solicitada <= 0:
-            return EstadoStock.CANTIDAD_INVALIDA
-        if cantidad_solicitada > self.stock_actual:
-            return EstadoStock.STOCK_INSUFICIENTE
-        if self.stock_actual - cantidad_solicitada <= self.stock_minimo:
-            return EstadoStock.DISPONIBLE_CON_ALERTA
-        return EstadoStock.DISPONIBLE_OK
+        """Módulo 1 de McCabe. V(G) = 5 (cuatro decisiones). RN-03, RN-08, RN-11.
+
+        Los comentarios N1..N9 son los nodos del grafo de flujo (sección 6.3.1);
+        N10 es el nodo de salida.
+        """
+        if not self.activo:                                                 # N1
+            return EstadoStock.PRODUCTO_INACTIVO                            # N2
+        if cantidad_solicitada <= 0:                                        # N3
+            return EstadoStock.CANTIDAD_INVALIDA                            # N4
+        if cantidad_solicitada > self.stock_actual:                         # N5
+            return EstadoStock.STOCK_INSUFICIENTE                           # N6
+        if self.stock_actual - cantidad_solicitada <= self.stock_minimo:    # N7
+            return EstadoStock.DISPONIBLE_CON_ALERTA                        # N8
+        return EstadoStock.DISPONIBLE_OK                                    # N9
 
     def descontar_stock(self, cantidad: int) -> bool:
         """Resta la cantidad si hay stock; si no, no modifica nada (RN-06, RN-10)."""
@@ -218,22 +222,25 @@ class Venta:
         return resultado
 
     def calcular_total_venta(self) -> Decimal:
-        """Módulo 2 de McCabe. V(G) = 4 (un bucle y dos condiciones). RN-04, RN-09."""
-        subtotal = CERO
-        for detalle in self.detalles:
-            subtotal += detalle.calcular_subtotal_linea()
-        subtotal = redondear(subtotal)
-        if subtotal > LIMITE_TRAMO_6:
-            porcentaje = PORCENTAJE_6
-        elif subtotal > LIMITE_TRAMO_3:
-            porcentaje = PORCENTAJE_3
+        """Módulo 2 de McCabe. V(G) = 4 (un bucle y dos condiciones). RN-04, RN-09.
+
+        Los comentarios N1..N9 son los nodos del grafo de flujo (sección 6.3.2).
+        """
+        subtotal = CERO                                                     # N1
+        for detalle in self.detalles:                                       # N2
+            subtotal += detalle.calcular_subtotal_linea()                   # N3
+        subtotal = redondear(subtotal)                                      # N4
+        if subtotal > LIMITE_TRAMO_6:                                       # N4
+            porcentaje = PORCENTAJE_6                                       # N5
+        elif subtotal > LIMITE_TRAMO_3:                                     # N6
+            porcentaje = PORCENTAJE_3                                       # N7
         else:
-            porcentaje = PORCENTAJE_0
-        self.subtotal = subtotal
-        self.porcentaje_descuento = porcentaje
-        self.descuento_aplicado = redondear(subtotal * porcentaje)
-        self.total_final = subtotal - self.descuento_aplicado
-        return self.total_final
+            porcentaje = PORCENTAJE_0                                       # N8
+        self.subtotal = subtotal                                            # N9
+        self.porcentaje_descuento = porcentaje                              # N9
+        self.descuento_aplicado = redondear(subtotal * porcentaje)          # N9
+        self.total_final = subtotal - self.descuento_aplicado               # N9
+        return self.total_final                                             # N9
 
     def lineas_sin_stock(self) -> list[dict]:
         """Líneas cuya cantidad ya no puede venderse (revalidación de RN-06)."""

@@ -217,7 +217,7 @@ class GestorTienda:
                     _MENSAJES_STOCK[resultado].format(
                         id=producto.id_producto, stock=producto.stock_actual, solicitada=acumulada
                     ),
-                    regla="RN-08",
+                    regla="RN-11" if resultado is EstadoStock.PRODUCTO_INACTIVO else "RN-08",
                     detalles={
                         "estadoStock": resultado.value,
                         "idProducto": producto.id_producto,

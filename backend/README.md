@@ -67,15 +67,45 @@ uvicorn app.main:app --reload
 
 La documentación interactiva queda en http://localhost:8000/docs.
 
-## Pruebas
+## Pruebas (sección 6)
 
-```powershell
-pytest                       # todas
-pytest tests/unit            # solo dominio y esquemas, sin base de datos
-pytest --cov=app --cov-report=term-missing
+```
+tests/
+├── caja_negra/       CN-01 a CN-17: pruebas funcionales contra la API (PostgreSQL)
+├── caja_blanca/      CB-01 a CB-09: caminos de McCabe; el camino se obtiene de las líneas ejecutadas
+├── rendimiento/      RD-01 a RD-06: 500 productos y tiempos frente al límite de 2 s
+├── complementarias/  entidades, esquemas, flujo completo e inyección SQL
+├── apoyo.py          registro de resultados y preparación de datos
+└── conftest.py       base de pruebas y escritura de reportes
 ```
 
-Las pruebas de integración crean una base exclusiva, cuyo nombre debe terminar en `_test`, a partir de `GOLOSINAS_TEST_DATABASE_URL`. La borran y la recrean en cada ejecución. Si PostgreSQL no está disponible, se omiten.
+Para ejecutar todo y generar los reportes:
+
+```powershell
+.\ejecutar_pruebas.ps1          # en Windows
+./ejecutar_pruebas.sh            # en Linux o macOS
+```
+
+Se crea la carpeta `reportes/` con:
+
+| Archivo | Contenido |
+|---|---|
+| `resultados_seccion6.md` | Entorno de ejecución y matrices de caja negra, caja blanca y rendimiento |
+| `matriz_*.csv` | Las mismas matrices, para abrir en Excel |
+| `reporte_pruebas.html` | Reporte de pytest (evidencia para la sección 7.3) |
+| `cobertura/index.html` | Cobertura de sentencias y ramas |
+| `tiempos_rendimiento.json` | Cada tiempo medido en las pruebas de rendimiento |
+
+Otras formas de ejecutar:
+
+```powershell
+pytest tests/caja_blanca         # sin base de datos
+pytest -m "not rendimiento"      # todo menos rendimiento
+```
+
+Las pruebas que usan PostgreSQL crean una base exclusiva, cuyo nombre debe terminar en `_test`, a partir de `GOLOSINAS_TEST_DATABASE_URL` (en `.env` o en el entorno). La borran y la recrean en cada ejecución. Si PostgreSQL no está disponible, se omiten.
+
+Los nodos de los grafos de flujo están marcados en el código con comentarios `# N1` a `# N10` en `Producto.validar_stock()` y `Venta.calcular_total_venta()`. Los diagramas están en `docs/seccion6/`.
 
 ## Rutas
 

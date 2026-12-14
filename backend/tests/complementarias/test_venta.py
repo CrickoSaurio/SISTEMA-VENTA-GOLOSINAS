@@ -1,4 +1,4 @@
-"""Pruebas unitarias de Venta. Incluye los caminos básicos de calcular_total_venta() (V(G) = 4)."""
+"""Pruebas unitarias de Venta. Complementa las pruebas de caja blanca."""
 
 from datetime import datetime
 from decimal import Decimal
@@ -26,29 +26,8 @@ def venta_con_subtotal(monto: str) -> Venta:
     return v
 
 
-# --- Caminos básicos de calcular_total_venta() --------------------------
-def test_cb06_sin_lineas():
-    v = Venta("VEN-000001", AHORA)
-    assert v.calcular_total_venta() == Decimal("0.00")
-    assert v.porcentaje_descuento == Decimal("0.00")
 
 
-def test_cb07_hasta_2000_sin_descuento():
-    v = venta_con_subtotal("1500.00")
-    assert (v.porcentaje_descuento, v.descuento_aplicado, v.total_final) == (
-        Decimal("0.00"), Decimal("0.00"), Decimal("1500.00"))
-
-
-def test_cb08_mayor_que_2000_tres_por_ciento():
-    v = venta_con_subtotal("2450.00")
-    assert (v.porcentaje_descuento, v.descuento_aplicado, v.total_final) == (
-        Decimal("0.03"), Decimal("73.50"), Decimal("2376.50"))
-
-
-def test_cb09_mayor_que_5000_seis_por_ciento():
-    v = venta_con_subtotal("5600.00")
-    assert (v.porcentaje_descuento, v.descuento_aplicado, v.total_final) == (
-        Decimal("0.06"), Decimal("336.00"), Decimal("5264.00"))
 
 
 @pytest.mark.parametrize(

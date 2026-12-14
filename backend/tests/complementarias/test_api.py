@@ -1,4 +1,4 @@
-"""Pruebas de integración de la API contra PostgreSQL."""
+"""Pruebas de integración complementarias: flujo completo, validación y resistencia a inyección SQL."""
 
 import pytest
 from sqlalchemy import text

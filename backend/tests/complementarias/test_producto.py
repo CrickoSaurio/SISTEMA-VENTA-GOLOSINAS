@@ -1,4 +1,4 @@
-"""Pruebas unitarias de Producto. Incluye los caminos básicos de validar_stock() (V(G) = 5)."""
+"""Pruebas unitarias de Producto. Complementa las pruebas de caja blanca."""
 
 from decimal import Decimal
 
@@ -13,25 +13,9 @@ def producto(stock=10, minimo=3, activo=True) -> Producto:
     return Producto("gol-001", "Chocolate", "cat-01", Decimal("2.50"), stock, minimo, activo)
 
 
-# --- Caminos básicos de validar_stock() ---------------------------------
-def test_cb01_producto_inactivo():
-    assert producto(activo=False).validar_stock(1) is EstadoStock.PRODUCTO_INACTIVO
 
 
-def test_cb02_cantidad_invalida():
-    assert producto().validar_stock(0) is EstadoStock.CANTIDAD_INVALIDA
 
-
-def test_cb03_stock_insuficiente():
-    assert producto(stock=10).validar_stock(11) is EstadoStock.STOCK_INSUFICIENTE
-
-
-def test_cb04_disponible_con_alerta():
-    assert producto(stock=10, minimo=3).validar_stock(7) is EstadoStock.DISPONIBLE_CON_ALERTA
-
-
-def test_cb05_disponible_ok():
-    assert producto(stock=10, minimo=3).validar_stock(6) is EstadoStock.DISPONIBLE_OK
 
 
 # --- Valores frontera de la cantidad (stock 10, mínimo 3) ---------------
