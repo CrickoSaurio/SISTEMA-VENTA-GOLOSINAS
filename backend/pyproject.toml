@@ -1,0 +1,16 @@
+[project]
+name = "golosinas-pos-api"
+version = "1.0.0"
+description = "API del Sistema de Venta de Golosinas"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integracion: pruebas que necesitan PostgreSQL (se omiten si no hay conexión)",
+]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true

@@ -1,0 +1,1787 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Golosinas POS API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/categorias": {
+      "get": {
+        "tags": [
+          "Categorías (CU-01)"
+        ],
+        "summary": "Listar categorías",
+        "operationId": "listar_api_v1_categorias_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategoriaSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Api V1 Categorias Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Categorías (CU-01)"
+        ],
+        "summary": "Registrar categoría (A1, RN-05, RN-10)",
+        "operationId": "registrar_api_v1_categorias_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categorias/{id_categoria}": {
+      "get": {
+        "tags": [
+          "Categorías (CU-01)"
+        ],
+        "summary": "Obtener categoría",
+        "operationId": "obtener_api_v1_categorias__id_categoria__get",
+        "parameters": [
+          {
+            "name": "id_categoria",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "description": "Código de la categoría, por ejemplo CAT-01",
+              "title": "Id Categoria"
+            },
+            "description": "Código de la categoría, por ejemplo CAT-01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/categorias/{id_categoria}/descripcion": {
+      "patch": {
+        "tags": [
+          "Categorías (CU-01)"
+        ],
+        "summary": "Actualizar descripción (A3)",
+        "operationId": "actualizar_descripcion_api_v1_categorias__id_categoria__descripcion_patch",
+        "parameters": [
+          {
+            "name": "id_categoria",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "description": "Código de la categoría, por ejemplo CAT-01",
+              "title": "Id Categoria"
+            },
+            "description": "Código de la categoría, por ejemplo CAT-01"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaDescripcionActualizar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/productos": {
+      "get": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Listar o buscar productos (REQ-F02)",
+        "operationId": "listar_o_buscar_api_v1_productos_get",
+        "parameters": [
+          {
+            "name": "criterio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código exacto o parte del nombre del producto o de la categoría",
+              "title": "Criterio"
+            },
+            "description": "Código exacto o parte del nombre del producto o de la categoría"
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "tamano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Tamano"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaProductos"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Registrar producto (RN-01, RN-05, RN-10, RN-11)",
+        "operationId": "registrar_api_v1_productos_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoCrear"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/productos/capacidad": {
+      "get": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Capacidad del catálogo (RN-01)",
+        "operationId": "capacidad_api_v1_productos_capacidad_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacidadCatalogo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id_producto}": {
+      "get": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Buscar por código",
+        "operationId": "buscar_por_codigo_api_v1_productos__id_producto__get",
+        "parameters": [
+          {
+            "name": "id_producto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Código del producto, por ejemplo GOL-001",
+              "title": "Id Producto"
+            },
+            "description": "Código del producto, por ejemplo GOL-001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id_producto}/precio": {
+      "patch": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Actualizar precio (A2)",
+        "operationId": "actualizar_precio_api_v1_productos__id_producto__precio_patch",
+        "parameters": [
+          {
+            "name": "id_producto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Código del producto, por ejemplo GOL-001",
+              "title": "Id Producto"
+            },
+            "description": "Código del producto, por ejemplo GOL-001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrecioActualizar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id_producto}/reposiciones": {
+      "post": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Reponer stock (A4)",
+        "operationId": "reponer_stock_api_v1_productos__id_producto__reposiciones_post",
+        "parameters": [
+          {
+            "name": "id_producto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Código del producto, por ejemplo GOL-001",
+              "title": "Id Producto"
+            },
+            "description": "Código del producto, por ejemplo GOL-001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReposicionCrear"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id_producto}/estado": {
+      "patch": {
+        "tags": [
+          "Productos (CU-01, CU-02)"
+        ],
+        "summary": "Activar o desactivar (A5)",
+        "operationId": "cambiar_estado_api_v1_productos__id_producto__estado_patch",
+        "parameters": [
+          {
+            "name": "id_producto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "Código del producto, por ejemplo GOL-001",
+              "title": "Id Producto"
+            },
+            "description": "Código del producto, por ejemplo GOL-001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstadoProductoActualizar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/ventas": {
+      "post": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Iniciar venta (RN-05)",
+        "operationId": "crear_api_v1_ventas_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaSalida"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Historial de ventas",
+        "operationId": "listar_api_v1_ventas_get",
+        "parameters": [
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EstadoVenta"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Estado"
+            }
+          },
+          {
+            "name": "codigo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^VEN-\\d{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Codigo"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "tamano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Tamano"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaVentas"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/ventas/{id_venta}": {
+      "get": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Obtener venta",
+        "operationId": "obtener_api_v1_ventas__id_venta__get",
+        "parameters": [
+          {
+            "name": "id_venta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^VEN-\\d{6}$",
+              "description": "Código de la venta, por ejemplo VEN-000001",
+              "title": "Id Venta"
+            },
+            "description": "Código de la venta, por ejemplo VEN-000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/ventas/{id_venta}/detalles": {
+      "post": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Agregar producto a la venta (RN-02, RN-03, RN-08)",
+        "operationId": "agregar_detalle_api_v1_ventas__id_venta__detalles_post",
+        "parameters": [
+          {
+            "name": "id_venta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^VEN-\\d{6}$",
+              "description": "Código de la venta, por ejemplo VEN-000001",
+              "title": "Id Venta"
+            },
+            "description": "Código de la venta, por ejemplo VEN-000001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetalleCrear"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgregarDetalleSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/ventas/{id_venta}/confirmar": {
+      "post": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Confirmar venta (RN-06)",
+        "operationId": "confirmar_api_v1_ventas__id_venta__confirmar_post",
+        "parameters": [
+          {
+            "name": "id_venta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^VEN-\\d{6}$",
+              "description": "Código de la venta, por ejemplo VEN-000001",
+              "title": "Id Venta"
+            },
+            "description": "Código de la venta, por ejemplo VEN-000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/ventas/{id_venta}/anular": {
+      "post": {
+        "tags": [
+          "Ventas (CU-03, CU-04, CU-05)"
+        ],
+        "summary": "Anular venta (RN-07)",
+        "operationId": "anular_api_v1_ventas__id_venta__anular_post",
+        "parameters": [
+          {
+            "name": "id_venta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^VEN-\\d{6}$",
+              "description": "Código de la venta, por ejemplo VEN-000001",
+              "title": "Id Venta"
+            },
+            "description": "Código de la venta, por ejemplo VEN-000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaSalida"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/salud": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Estado del servicio",
+        "operationId": "salud_salud_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Salud Salud Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgregarDetalleSalida": {
+        "properties": {
+          "estadoStock": {
+            "$ref": "#/components/schemas/EstadoStock"
+          },
+          "alertaStockBajo": {
+            "type": "boolean",
+            "title": "Alertastockbajo"
+          },
+          "mensaje": {
+            "type": "string",
+            "title": "Mensaje"
+          },
+          "venta": {
+            "$ref": "#/components/schemas/VentaSalida"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "estadoStock",
+          "alertaStockBajo",
+          "mensaje",
+          "venta"
+        ],
+        "title": "AgregarDetalleSalida"
+      },
+      "CapacidadCatalogo": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "maximo": {
+            "type": "integer",
+            "title": "Maximo"
+          },
+          "disponible": {
+            "type": "integer",
+            "title": "Disponible"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total",
+          "maximo",
+          "disponible"
+        ],
+        "title": "CapacidadCatalogo"
+      },
+      "CategoriaCrear": {
+        "properties": {
+          "idCategoria": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Idcategoria"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          },
+          "requiereRefrigeracion": {
+            "type": "boolean",
+            "title": "Requiererefrigeracion",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idCategoria",
+          "nombre"
+        ],
+        "title": "CategoriaCrear"
+      },
+      "CategoriaDescripcionActualizar": {
+        "properties": {
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "descripcion"
+        ],
+        "title": "CategoriaDescripcionActualizar"
+      },
+      "CategoriaSalida": {
+        "properties": {
+          "idCategoria": {
+            "type": "string",
+            "title": "Idcategoria"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          },
+          "requiereRefrigeracion": {
+            "type": "boolean",
+            "title": "Requiererefrigeracion"
+          },
+          "cantidadProductos": {
+            "type": "integer",
+            "title": "Cantidadproductos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idCategoria",
+          "nombre",
+          "descripcion",
+          "requiereRefrigeracion",
+          "cantidadProductos"
+        ],
+        "title": "CategoriaSalida"
+      },
+      "DetalleCrear": {
+        "properties": {
+          "idProducto": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Idproducto"
+          },
+          "cantidad": {
+            "type": "integer",
+            "maximum": 100000,
+            "exclusiveMinimum": 0,
+            "title": "Cantidad"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idProducto",
+          "cantidad"
+        ],
+        "title": "DetalleCrear"
+      },
+      "DetalleSalida": {
+        "properties": {
+          "idDetalle": {
+            "type": "integer",
+            "title": "Iddetalle"
+          },
+          "idProducto": {
+            "type": "string",
+            "title": "Idproducto"
+          },
+          "nombreProducto": {
+            "type": "string",
+            "title": "Nombreproducto"
+          },
+          "cantidad": {
+            "type": "integer",
+            "title": "Cantidad"
+          },
+          "precioAplicado": {
+            "type": "number",
+            "title": "Precioaplicado"
+          },
+          "subtotalLinea": {
+            "type": "number",
+            "title": "Subtotallinea"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idDetalle",
+          "idProducto",
+          "nombreProducto",
+          "cantidad",
+          "precioAplicado",
+          "subtotalLinea"
+        ],
+        "title": "DetalleSalida"
+      },
+      "ErrorDetalle": {
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "mensaje": {
+            "type": "string",
+            "title": "Mensaje"
+          },
+          "regla": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regla"
+          },
+          "detalles": {
+            "title": "Detalles"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "codigo",
+          "mensaje"
+        ],
+        "title": "ErrorDetalle"
+      },
+      "ErrorRespuesta": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetalle"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorRespuesta"
+      },
+      "EstadoProductoActualizar": {
+        "properties": {
+          "activo": {
+            "type": "boolean",
+            "title": "Activo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activo"
+        ],
+        "title": "EstadoProductoActualizar"
+      },
+      "EstadoStock": {
+        "type": "string",
+        "enum": [
+          "DISPONIBLE_OK",
+          "DISPONIBLE_CON_ALERTA",
+          "STOCK_INSUFICIENTE",
+          "PRODUCTO_INACTIVO",
+          "CANTIDAD_INVALIDA"
+        ],
+        "title": "EstadoStock",
+        "description": "Resultado de Producto.validar_stock() (RN-08)."
+      },
+      "EstadoVenta": {
+        "type": "string",
+        "enum": [
+          "PENDIENTE",
+          "COMPLETADA",
+          "ANULADA"
+        ],
+        "title": "EstadoVenta"
+      },
+      "PaginaProductos": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProductoSalida"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "pagina": {
+            "type": "integer",
+            "title": "Pagina"
+          },
+          "tamano": {
+            "type": "integer",
+            "title": "Tamano"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "pagina",
+          "tamano"
+        ],
+        "title": "PaginaProductos"
+      },
+      "PaginaVentas": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VentaResumen"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "pagina": {
+            "type": "integer",
+            "title": "Pagina"
+          },
+          "tamano": {
+            "type": "integer",
+            "title": "Tamano"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "pagina",
+          "tamano"
+        ],
+        "title": "PaginaVentas"
+      },
+      "PrecioActualizar": {
+        "properties": {
+          "nuevoPrecio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Nuevoprecio",
+            "decimal_places": 2,
+            "gt": "0",
+            "le": "99999999.99",
+            "max_digits": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nuevoPrecio"
+        ],
+        "title": "PrecioActualizar"
+      },
+      "ProductoCrear": {
+        "properties": {
+          "idProducto": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Idproducto"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "idCategoria": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Idcategoria"
+          },
+          "precioUnitario": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Preciounitario",
+            "decimal_places": 2,
+            "gt": "0",
+            "le": "99999999.99",
+            "max_digits": 10
+          },
+          "stockActual": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Stockactual"
+          },
+          "stockMinimo": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Stockminimo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idProducto",
+          "nombre",
+          "idCategoria",
+          "precioUnitario",
+          "stockActual",
+          "stockMinimo"
+        ],
+        "title": "ProductoCrear",
+        "description": "No incluye el estado: todo producto nuevo queda activo (RN-11)."
+      },
+      "ProductoSalida": {
+        "properties": {
+          "idProducto": {
+            "type": "string",
+            "title": "Idproducto"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "idCategoria": {
+            "type": "string",
+            "title": "Idcategoria"
+          },
+          "categoria": {
+            "type": "string",
+            "title": "Categoria"
+          },
+          "precioUnitario": {
+            "type": "number",
+            "title": "Preciounitario"
+          },
+          "stockActual": {
+            "type": "integer",
+            "title": "Stockactual"
+          },
+          "stockMinimo": {
+            "type": "integer",
+            "title": "Stockminimo"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo"
+          },
+          "stockBajo": {
+            "type": "boolean",
+            "title": "Stockbajo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idProducto",
+          "nombre",
+          "idCategoria",
+          "categoria",
+          "precioUnitario",
+          "stockActual",
+          "stockMinimo",
+          "activo",
+          "stockBajo"
+        ],
+        "title": "ProductoSalida"
+      },
+      "ReposicionCrear": {
+        "properties": {
+          "cantidad": {
+            "type": "integer",
+            "maximum": 100000,
+            "exclusiveMinimum": 0,
+            "title": "Cantidad"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cantidad"
+        ],
+        "title": "ReposicionCrear"
+      },
+      "VentaResumen": {
+        "properties": {
+          "idVenta": {
+            "type": "string",
+            "title": "Idventa"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fechahora"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/EstadoVenta"
+          },
+          "lineas": {
+            "type": "integer",
+            "title": "Lineas"
+          },
+          "unidades": {
+            "type": "integer",
+            "title": "Unidades"
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "porcentajeDescuento": {
+            "type": "number",
+            "title": "Porcentajedescuento"
+          },
+          "descuentoAplicado": {
+            "type": "number",
+            "title": "Descuentoaplicado"
+          },
+          "totalFinal": {
+            "type": "number",
+            "title": "Totalfinal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idVenta",
+          "fechaHora",
+          "estado",
+          "lineas",
+          "unidades",
+          "subtotal",
+          "porcentajeDescuento",
+          "descuentoAplicado",
+          "totalFinal"
+        ],
+        "title": "VentaResumen"
+      },
+      "VentaSalida": {
+        "properties": {
+          "idVenta": {
+            "type": "string",
+            "title": "Idventa"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fechahora"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/EstadoVenta"
+          },
+          "detalles": {
+            "items": {
+              "$ref": "#/components/schemas/DetalleSalida"
+            },
+            "type": "array",
+            "title": "Detalles"
+          },
+          "unidades": {
+            "type": "integer",
+            "title": "Unidades"
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "porcentajeDescuento": {
+            "type": "number",
+            "title": "Porcentajedescuento"
+          },
+          "descuentoAplicado": {
+            "type": "number",
+            "title": "Descuentoaplicado"
+          },
+          "totalFinal": {
+            "type": "number",
+            "title": "Totalfinal"
+          },
+          "fechaConfirmacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fechaconfirmacion"
+          },
+          "fechaAnulacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fechaanulacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "idVenta",
+          "fechaHora",
+          "estado",
+          "detalles",
+          "unidades",
+          "subtotal",
+          "porcentajeDescuento",
+          "descuentoAplicado",
+          "totalFinal",
+          "fechaConfirmacion",
+          "fechaAnulacion"
+        ],
+        "title": "VentaSalida"
+      }
+    }
+  }
+}
